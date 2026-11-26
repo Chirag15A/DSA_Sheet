@@ -1,0 +1,35 @@
+08_Permutation_in_string
+
+class Solution {
+public:
+    bool checkequal(int a[], int b[]){
+        for(int i = 0; i < 26; i++){
+            if(a[i] != b[i]) return false;
+        }
+        return true;
+    }
+    bool checkInclusion(string s1, string s2) {
+        if(s1.length() > s2.length()) return false;
+        int a[26] = {0};
+        int b[26] = {0};
+        int i;
+        for(i = 0; i < s1.length(); i++){
+            a[s1[i] - 'a']++;
+            b[s2[i]-'a']++;
+        }
+
+        int window_size = s1.length();
+        if(checkequal(a, b)){
+            return true;
+        }
+        while(i < s2.length()){
+            b[s2[i]-'a']++;
+            b[s2[i-window_size] - 'a']--;
+            if(checkequal(a, b)){
+                return true;
+            }
+            i++;
+        }
+        return false;
+    }
+};

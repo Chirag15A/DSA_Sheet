@@ -1,0 +1,53 @@
+07_Priority_Queue
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    
+  priority_queue<int> maxHeap;
+  priority_queue<int, vector<int>, greater<int>> minHeap;
+
+  maxHeap.push(1);
+  maxHeap.push(2);
+  maxHeap.push(3);
+  maxHeap.push(4);
+
+  cout<<"Top: "<<maxHeap.top()<<endl;
+  maxHeap.pop();
+    cout<<"Top: "<<maxHeap.top()<<endl;
+  maxHeap.pop();
+    cout<<"Top: "<<maxHeap.top()<<endl;
+  maxHeap.pop();
+  cout<<"Empty?: "<<maxHeap.empty()<<endl;
+
+  minHeap.push(1);
+  minHeap.push(2);
+  minHeap.push(3);
+  minHeap.push(4);
+
+  cout<<"Top: "<<minHeap.top()<<endl;
+  minHeap.pop();
+    cout<<"Top: "<<minHeap.top()<<endl;
+  minHeap.pop();
+    cout<<"Top: "<<minHeap.top()<<endl;
+  minHeap.pop();
+  cout<<"Top: "<<minHeap.top()<<endl;
+  minHeap.pop();
+  cout<<"Empty?: "<<minHeap.empty()<<endl;
+  
+
+    return 0;
+}
+
+
+Console:
+Top: 4
+Top: 3
+Top: 2
+Empty?: 0
+Top: 1
+Top: 2
+Top: 3
+Top: 4
+Empty?: 1

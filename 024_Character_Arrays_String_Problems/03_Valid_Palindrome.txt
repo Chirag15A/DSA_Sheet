@@ -1,0 +1,26 @@
+03_Valid_Palindrome
+
+class Solution {
+public:
+    bool isPalindrome(string s) {
+        string str;
+        for(int i = 0; i < s.length(); i++){
+            if(s[i] >= 'A' && s[i] <= 'Z'){
+                str.push_back(s[i] + 32);
+            }
+            else if(s[i] >= 'a' && s[i] <= 'z'){
+                str.push_back(s[i]);
+            }
+            else if(s[i] >= '0' && s[i] <= '9'){
+                str.push_back(s[i]);
+            }
+        }
+        int start = 0, end = str.length() - 1;
+        while(start < end){
+            if(str[start] != str[end]) return false;
+            start++;
+            end--;
+        }
+        return true;
+    }
+};

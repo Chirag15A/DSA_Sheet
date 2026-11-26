@@ -1,0 +1,38 @@
+09_Map
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  map<int, int> mp;
+
+  mp[1] = 2;
+  mp.insert({3, 4});
+
+  cout<<"Map is:"<<endl;
+  for(auto it: mp){
+    cout<<it.first<<" "<<it.second<<endl;
+  }
+
+  cout<<"Check if present (5): "<<mp.count(5)<<endl;
+  cout<<"Check if present (3): "<<mp.count(3)<<endl;
+
+  mp.erase(3);
+  
+  cout<<"Map is:"<<endl;
+  for(auto it: mp){
+    cout<<it.first<<" "<<it.second<<endl;
+  }
+
+    return 0;
+}
+
+
+Console:
+Map is:
+1 2
+3 4
+Check if present (5): 0
+Check if present (3): 1
+Map is:
+1 2

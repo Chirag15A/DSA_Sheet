@@ -1,0 +1,45 @@
+10_Algorithms
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  vector<int> v = {1, 2, 3, 4, 4, 4, 5, 6, 7};
+  cout<<"Binary Search: "<< binary_search(v.begin(), v.end(), 4)<<endl;
+  cout<<"First occurrence: "<< lower_bound(v.begin(), v.end(), 4)-v.begin()<<endl;
+  cout<<"Last occurrence: "<< upper_bound(v.begin(), v.end(), 4)-v.begin()<<endl;
+
+  int a = 3, b = 5;
+
+  cout<<"Max: "<<max(a, b)<<endl;
+  cout<<"Min: "<<min(a, b)<<endl;
+
+  swap(a, b);
+  cout<<"After swap: "<<a<<" "<<b<<endl;
+
+  rotate(v.begin(), v.begin() + 1, v.end());
+  for(auto i: v) cout<<i<<" ";
+  cout<<endl;
+
+  reverse(v.begin(), v.end());
+  for(auto i: v) cout<<i<<" ";
+  cout<<endl;
+
+  sort(v.begin(), v.end());
+  for(auto i: v) cout<<i<<" ";
+  cout<<endl;
+
+    return 0;
+}
+
+Console:
+
+Binary Search: 1
+First occurrence: 3
+Last occurrence: 6
+Max: 5
+Min: 3
+After swap: 5 3
+2 3 4 4 4 5 6 7 1 
+1 7 6 5 4 4 4 3 2 
+1 2 3 4 4 4 5 6 7 

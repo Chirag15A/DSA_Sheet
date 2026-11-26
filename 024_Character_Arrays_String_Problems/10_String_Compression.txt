@@ -1,0 +1,42 @@
+10_String_Compression
+
+class Solution {
+public:
+    int compress(vector<char>& chars) {
+        int i = 1;
+        int count = 1;
+        vector<char> ans;
+        ans.push_back(chars[0]);
+        while(i < chars.size()){
+            cout<<i<<endl;
+            if(chars[i] == chars[i-1]){
+                count++;
+            }
+            else{
+                if(count == 1){
+                    ans.push_back(chars[i]);
+                }
+                else{
+                    // cout<<count<<endl;
+                    string sum = to_string(count);
+                    for(char ch: sum){
+                        ans.push_back(ch);
+                    }
+                    count = 1;
+                    ans.push_back(chars[i]);
+                }
+            }
+            i++;
+        }
+        // ans.push_back(count + 48);
+        if(count > 1){
+            string sum = to_string(count);
+            for(char ch: sum){
+                ans.push_back(ch);
+            }
+        }
+        chars.clear();
+        chars = ans;
+        return chars.size();
+    }
+};

@@ -1,0 +1,14 @@
+03_Insertion_Sort
+
+#include <bits/stdc++.h> 
+void insertionSort(int n, vector<int> &arr){
+    for(int i = 1; i < n; i++){
+        int temp = arr[i];
+        int j;
+        for(j = i; j >= 0; j--){
+            if(temp < arr[j-1]) arr[j] = arr[j-1];
+            else break;
+        }
+        arr[j] = temp;
+    }
+}

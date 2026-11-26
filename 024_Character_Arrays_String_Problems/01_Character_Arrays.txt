@@ -1,0 +1,48 @@
+01_Character_Arrays
+
+#include <iostream>
+using namespace std;
+
+void printArray(char ch[]){
+    int i = 0;
+    cout<<"Printing: "<<endl;
+    while(ch[i] != '\0'){
+        cout<<ch[i++]<<"\t";
+    }
+    cout<<endl;
+}
+
+int main() {
+    char name[10];
+    cout<<"Input: ";
+    cin>>name;
+    printArray(name);
+    char name1[10];
+    cout<<"Input: ";
+    cin>>name1;
+    printArray(name1);
+    char name2[10];
+    cin.ignore(1000, '\n');
+    cout<<"Input: ";
+    cin.getline(name2, 10);
+    printArray(name2);
+
+    //Play with string
+    name[2] = '\0';
+    printArray(name);
+    
+    return 0;
+}
+
+Console:
+Input: chirag
+Printing: 
+c	h	i	r	a	g	
+Input: raj
+Printing: 
+r	a	j	
+Input: chirag k
+Printing: 
+c	h	i	r	a	g	 	k	
+Printing: 
+c	h	

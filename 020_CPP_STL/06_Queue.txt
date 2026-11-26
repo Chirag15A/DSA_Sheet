@@ -1,0 +1,39 @@
+06_Queue
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    
+    queue<int> a;
+
+    //Inserting element
+    a.push(1);
+    a.push(2);
+    a.push(3);
+    a.push(4);
+    a.push(5);
+
+    cout<<"Size: "<<a.size()<<endl;
+    cout<<"Front: "<<a.front()<<endl;
+    a.pop();
+
+    cout<<"Size: "<<a.size()<<endl;
+    cout<<"Front: "<<a.front()<<endl;
+    a.pop();
+
+    cout<<"Size: "<<a.size()<<endl;
+    cout<<"Front: "<<a.front()<<endl;
+    cout<<"Empty?: "<<a.empty()<<endl;
+
+    return 0;
+}
+
+Console:
+Size: 5
+Front: 1
+Size: 4
+Front: 2
+Size: 3
+Front: 3
+Empty?: 0

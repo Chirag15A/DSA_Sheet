@@ -1,0 +1,44 @@
+08_Set
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  set<int> st;
+  st.insert(5);
+  st.insert(5);
+  st.insert(5);
+  st.insert(3);
+  st.insert(9);
+  st.insert(1);
+
+  for(auto i: st){
+    cout<<i<<"\t";
+  }
+  cout<<endl;
+
+  st.erase(st.begin());
+  for(auto i: st){
+    cout<<i<<"\t";
+  }
+  cout<<endl;
+
+  cout<<"Check if present (5): "<<st.count(5)<<endl;
+  cout<<"Check if present (-1): "<<st.count(-1)<<endl;
+
+  set<int>::iterator itr = st.find(5);
+  
+  
+  
+  
+
+    return 0;
+}
+
+
+Console:
+
+1	3	5	9	
+3	5	9	
+Check if present (5): 1
+Check if present (-1): 0

@@ -1,0 +1,19 @@
+05_Highest_Occuring_Character
+
+#include<bits/stdc++.h>
+char highestOccurringChar(char input[]) {
+    vector<int> store(26, 0);
+    int i = 0;
+    while(input[i] != '\0'){
+        store[input[i++] - 'a']++;
+    }
+    char result;
+    int max_value = 0;
+    for(int i = 0; i < 26; i++){
+        if(store[i] > max_value){
+            max_value = store[i];
+            result = 'a' + i;
+        }
+    }
+    return result;
+}

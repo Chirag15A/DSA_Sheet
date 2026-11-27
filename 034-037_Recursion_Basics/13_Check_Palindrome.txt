@@ -1,0 +1,7 @@
+13_Check_Palindrome
+
+    bool solve(string &str, int start, int end){
+        if(start >= end) return true;
+        if(str[start] != str[end]) return false;
+        return solve(str, start + 1, end - 1);
+    }

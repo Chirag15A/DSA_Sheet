@@ -1,0 +1,28 @@
+04_Print_Reverse_Counting
+
+#include <iostream>
+using namespace std;
+
+void printCounting(int n){
+    if(n == 0) return ;
+    cout<<n<<endl;
+    printCounting(n-1);
+    return ;
+}
+int main() {
+    int n;
+    cin>>n;
+    cout<<"Printing counting (Tail Recursion): "<<endl;
+    printCounting(n);
+    return 0;
+}
+
+Console:
+5
+Printing counting (Tail Recursion): 
+5
+4
+3
+2
+1
+

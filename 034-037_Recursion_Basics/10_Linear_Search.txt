@@ -1,0 +1,7 @@
+10_Linear_Search
+
+bool search(vector<int> &arr, int n, int target){
+  if(n == 0) return false;
+  if(arr[n - 1] == target) return true;
+  return search(arr, n - 1, target);
+}

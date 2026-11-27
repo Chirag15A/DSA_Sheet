@@ -1,0 +1,26 @@
+07_Say_Digits
+
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<string> keys = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"};
+
+void sayDigits(int n){
+    if(n == 0) return ;
+    sayDigits(n/10);
+    cout<<keys[n%10]<<" ";
+    return ;
+}
+int main() {
+    int n;
+    cin>>n;
+    cout<<"Printing digits: "<<endl;
+    if(n == 0) cout<<keys[0]<<endl;
+    else sayDigits(n);
+    return 0;
+}
+
+Console:
+34785
+Printing digits: 
+three four seven eight five 

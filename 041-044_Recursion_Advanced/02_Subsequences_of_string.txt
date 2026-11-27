@@ -1,0 +1,21 @@
+02_Subsequences_of_string
+
+#include <bits/stdc++.h> 
+
+void solve(string &str, int index, string temp, vector<string> &ans, int n){
+	if(index == n){
+		if(temp.size() != 0) ans.push_back(temp);
+		return ;
+	}
+	solve(str, index + 1, temp, ans, n);
+	temp.push_back(str[index]);
+	solve(str, index + 1, temp, ans, n);
+}
+
+vector<string> subsequences(string str){
+	vector<string> ans;
+	string temp;
+	int index = 0;
+	solve(str, index, temp, ans, str.size());
+	return ans;
+}

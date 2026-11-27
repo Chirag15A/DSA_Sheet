@@ -1,0 +1,27 @@
+03_Print_Counting
+
+#include <iostream>
+using namespace std;
+
+void printCounting(int n){
+    if(n == 0) return ;
+    printCounting(n-1);
+    cout<<n<<endl;
+    return ;
+}
+int main() {
+    int n;
+    cin>>n;
+    cout<<"Printing counting (Head Recursion): "<<endl;
+    printCounting(n);
+    return 0;
+}
+
+Console:
+5
+Printing counting (Head Recursion): 
+1
+2
+3
+4
+5

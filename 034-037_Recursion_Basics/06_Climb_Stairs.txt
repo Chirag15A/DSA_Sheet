@@ -1,0 +1,11 @@
+06_Climb_Stairs
+
+class Solution {
+public:
+    int climbStairs(int n) {
+        if(n <= 3) return n;
+        return climbStairs(n-1) + climbStairs(n-2);
+    }
+};
+
+Note: will give TLE - Solve by recursion

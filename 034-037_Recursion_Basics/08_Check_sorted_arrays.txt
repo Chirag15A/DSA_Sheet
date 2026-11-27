@@ -1,0 +1,7 @@
+08_Check_sorted_arrays
+
+int isSorted(int n, vector<int> a) {
+    if(n == 1) return 1;
+    if(a[n - 1] <  a[n - 2]) return 0;
+    return isSorted(n - 1, a);
+}

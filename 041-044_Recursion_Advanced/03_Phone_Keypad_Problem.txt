@@ -1,0 +1,28 @@
+03_Phone_Keypad_Problem
+
+class Solution {
+public:
+    void solve(string& digits, vector<string>& ans, string temp, int index, int n, vector<string>& keys){
+        if(index == n){
+            ans.push_back(temp);
+            return ;
+        }
+        int i = digits[index] - '0';
+        string val = keys[i];
+        for(int i = 0; i < val.length(); i++){
+            temp.push_back(val[i]);
+            solve(digits, ans, temp, index + 1, n, keys);
+            temp.pop_back();
+        }
+    }
+
+    vector<string> letterCombinations(string digits) {
+        int n = digits.size();
+        vector<string> keys = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+        vector<string> ans;
+        string temp;
+        int index = 0;
+        solve(digits, ans, temp, index, n, keys);
+        return ans;
+    }
+};

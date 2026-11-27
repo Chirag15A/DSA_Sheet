@@ -1,0 +1,22 @@
+04_Permutations_in_string
+
+#include<bits/stdc++.h>
+void solve(string str, vector<string>& ans, int index, int n){
+    if(index == n){
+        ans.push_back(str);
+        return ;
+    }
+    for(int j = index; j < n; j++){
+        swap(str[index], str[j]);
+        solve(str, ans, index + 1, n);
+        swap(str[index], str[j]);
+    }
+}
+
+vector<string> generatePermutations(string &str){
+    vector<string> ans;
+    int index = 0;
+    solve(str, ans, index, str.length());
+    sort(ans.begin(), ans.end());
+    return ans;
+}

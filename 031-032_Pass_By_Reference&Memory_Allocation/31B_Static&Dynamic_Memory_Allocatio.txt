@@ -1,0 +1,45 @@
+31B_Static&Dynamic_Memory_Allocation
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    //static sized array
+    int arr[1000];
+
+    //dynamic memory_allocation
+    char* c = new char;
+    cin>>c;
+    cout<<"value of c: "<<c<<endl;
+    cout<<"size of c: "<<sizeof(c)<<endl;
+    //totak memory: 8 + 1
+
+    int n;
+    cin>>n;
+    int* dya = new int[n];
+     cout<<"size of dya: "<<sizeof(dya)<<endl;
+    for(int i = 0; i < n; i++){
+        cin>>dya[i];
+    }
+    int sum = 0;
+    for(int i = 0; i < n; i++){
+        sum+=dya[i];
+    }
+    cout<<"sum of elements of variable-sized array: "<<sum<<endl;
+    //total memory: 8 + n*4
+
+    //heap memory needs to be deleted manually
+    delete c;
+    delete [] dya;
+    
+    return 0;
+}
+
+Console:
+i
+value of c: i
+size of c: 8
+1
+size of dya: 8
+2
+sum of elements of variable-sized array: 2

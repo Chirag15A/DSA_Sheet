@@ -1,0 +1,28 @@
+03_Inline_Functions
+
+#include <iostream>
+using namespace std;
+
+inline int getMax(int &a, int &b){
+    return (a > b)? a: b;
+}
+
+int main() {
+    int a;
+    cin>>a;
+    int b;
+    cin>>b;
+
+    int ans = (a > b)? a: b;
+    cout<<"Tertiary operator ans is: "<<ans<<endl;
+
+    ans = getMax(a, b);
+    cout<<"Inline Function ans is: "<<ans<<endl;
+    return 0;
+}
+
+Console:
+7
+78
+Tertiary operator ans is: 78
+Inline Function ans is: 78

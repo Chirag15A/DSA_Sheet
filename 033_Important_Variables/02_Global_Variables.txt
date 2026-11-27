@@ -1,0 +1,22 @@
+02_Global_Variables
+
+#include <iostream>
+using namespace std;
+
+int value = 5;
+
+void update(){
+    value++;
+}
+int main() {
+    cout<<"Global value before update: "<<value<<endl;
+    update();
+    cout<<"Global value after update: "<<value<<endl;
+    return 0;
+}
+
+Console:
+Global value before update: 5
+Global value after update: 6
+
+Note: Usage is not recommendable

@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+int main() {
+
+    int arr[5] = {2, 4, 6, 8, 10};
+
+    cout<<"Address of first element in array(1): "<<&arr<<endl;
+    cout<<"Address of first element in array(1): "<<arr<<endl;
+    cout<<"Address of first element in array(2): "<<&arr[0]<<endl;
+    cout<<"Value of first element in array using ptr: "<<*arr<<endl;
+    cout<<"Value of third element in array using ptr: "<<*(arr + 2)<<endl;
+    
+    cout<<"Value of third element in array using ptr: "<<arr[2]<<endl;
+    cout<<"Value of third element in array using ptr: "<<2[arr]<<endl;
+    
+    cout<<"Size of array (diff from ptr): "<<sizeof(arr)<<endl;
+
+    int num = 5;
+    int *ptr = &num;
+    cout<<"Address of first element in array(1): "<<&arr[0]<<endl;
+    cout<<"Address of ptr(1): "<<&ptr<<endl;
+
+    //p = p + 1 possible but arr = arr + 1 is not
+
+    char ch[10] = "abcd";
+    char *c = &ch[0];
+    cout<<"Value of character array: "<<ch<<endl;
+    cout<<"Value of character array using pointer: "<<c<<endl;
+
+    char temp = 'c';
+    c = &temp;
+    cout<<"Value of character using pointer: "<<c<<endl;
+
+    //pointers works same; they just help in passing by reference
+
+    
+    return 0;
+}
+
+Code:
+Address of first element in array(1): 0x7ffede22a9d0
+Address of first element in array(1): 0x7ffede22a9d0
+Address of first element in array(2): 0x7ffede22a9d0
+Value of first element in array using ptr: 2
+Value of third element in array using ptr: 6
+Value of third element in array using ptr: 6
+Value of third element in array using ptr: 6
+Size of array (diff from ptr): 20
+Address of first element in array(1): 0x7ffede22a9d0
+Address of ptr(1): 0x7ffede22a9c0
+Value of character array: abcd
+Value of character array using pointer: abcd
+Value of character using pointer: cabcd

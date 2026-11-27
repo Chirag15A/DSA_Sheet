@@ -1,0 +1,17 @@
+01_Macros
+
+#include <iostream>
+#define pi 3.14
+using namespace std;
+
+int main() {
+    int r;
+    cout<<"Enter radius: ";
+    cin>>r;
+    cout<<"The Circumference of the circle is: "<<2*pi*r;
+    return 0;
+}
+
+Console:
+Enter radius: 7
+The Circumference of the circle is: 43.96

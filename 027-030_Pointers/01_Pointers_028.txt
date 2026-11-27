@@ -1,0 +1,49 @@
+01_Pointers_028
+
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int num = 5;
+    cout<<"num is: "<<num<<endl;
+    cout<<"Address of num is: "<<&num<<endl;
+
+    int *ptr = &num;
+    cout<<"ptr is: "<<ptr<<endl;
+    cout<<"Value present at location in ptr is: "<<*ptr<<endl;
+
+    cout<<"Size of ptr is: "<<sizeof(ptr)<<endl;
+    cout<<"Size of *ptr is: "<<sizeof(*ptr)<<endl;
+
+    int *q = 0;
+    cout<<"ptr q is (No value present): "<<q<<endl;
+
+    (*ptr)++;
+    cout<<"Updated Value present at location in ptr is: "<<*ptr<<endl;
+
+    //copying pointer
+    int *ptr2 = ptr;
+    cout<<"ptr2 is: "<<ptr2<<endl;
+    cout<<"Value present at location in ptr2 is: "<<*ptr2<<endl;
+
+    *ptr++;
+    cout<<"ptr is (Moved to next location): "<<ptr<<endl;
+    cout<<"Value present at location in ptr is (now - random): "<<*ptr<<endl;
+    
+    return 0;
+}
+
+Console:
+num is: 5
+Address of num is: 0x7ffecf6c5374
+ptr is: 0x7ffecf6c5374
+Value present at location in ptr is: 5
+Size of ptr is: 8
+Size of *ptr is: 4
+ptr q is (No value present): 0
+Updated Value present at location in ptr is: 6
+ptr2 is: 0x7ffecf6c5374
+Value present at location in ptr2 is: 6
+ptr is (Moved to next location): 0x7ffecf6c5378
+Value present at location in ptr is (now - random): -814984332

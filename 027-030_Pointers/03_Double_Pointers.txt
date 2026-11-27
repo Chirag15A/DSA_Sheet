@@ -1,0 +1,37 @@
+03_Double_Pointers
+
+#include <iostream>
+using namespace std;
+
+void update(int **p){
+    p = p + 1; // no change -- pass by value
+    *p = *p + 1; // moves to next location - not good
+    **p = **p + 1; // updates value
+}
+
+int main() {
+    int value = 5;
+    int *ptr1 = &value;
+    cout<<"Value: "<<value<<endl;
+    cout<<"*ptr1: "<<*ptr1<<endl;
+    cout<<"ptr1: "<<ptr1<<endl;
+    cout<<"&value: "<<&value<<endl;
+
+    int **ptr2 = &ptr1;
+    cout<<"**ptr2: "<<**ptr2<<endl;
+    cout<<"*ptr2: "<<*ptr2<<endl;
+    cout<<"ptr2: "<<ptr2<<endl;
+    cout<<"&ptr1: "<<&ptr1<<endl;
+    
+    return 0;
+}
+
+Console:
+Value: 5
+*ptr1: 5
+ptr1: 0x7fff63b90364
+&value: 0x7fff63b90364
+**ptr2: 5
+*ptr2: 0x7fff63b90364
+ptr2: 0x7fff63b90358
+&ptr1: 0x7fff63b90358

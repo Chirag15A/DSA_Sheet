@@ -1,0 +1,36 @@
+04_Default_Args
+
+#include <iostream>
+using namespace std;
+
+void print(int n, int start = 1){
+    for(int i = start; i <= n; i++){
+        cout<<i<<endl;
+    }
+}
+
+int main() {
+    int n;
+    cin>>n;
+    cout<<"Printing list: "<<endl;
+    print(n, 2);
+    cout<<"Printing list with default Args: "<<endl;
+    print(n);
+    return 0;
+}
+
+Console:
+5
+Printing list: 
+2
+3
+4
+5
+Printing list with default Args: 
+1
+2
+3
+4
+5
+
+Note: Default Args must begin from rightmost element

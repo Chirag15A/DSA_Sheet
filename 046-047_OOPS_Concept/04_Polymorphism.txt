@@ -1,0 +1,79 @@
+04_Polymorphism
+
+#include <iostream>
+using namespace std;
+
+//function overloading
+class a{
+    public:
+    void sayhello(){
+        cout<<"hello"<<endl;
+    }
+
+    void sayhello(string name){
+        cout<<"hello "<<name<<endl;
+    }
+
+    //if everything is the same except the return type, it will not work.
+};
+
+//operator overloading
+class b{
+    public:
+    int num1;
+    int num2;
+    
+    void operator-(b &obj){
+        int val1 = this -> num1;
+        int val2 = obj.num1;
+        cout<<"The Result if u are using the - operator is: "<<val1 + val2<<endl;
+    }
+};
+
+//run time or dynamic polymorphism
+//method overriding
+class human{
+  private:
+  int age;
+  int height;
+
+  public: 
+  void speak(){
+      cout<<"AA AE II OO"<<endl;
+  }
+};
+
+class male: public human{
+  private:
+  int age;
+
+  public: 
+  void speak(){
+      cout<<"I am a disco dancer!"<<endl;
+  }
+};
+
+
+int main() {
+    a obj;
+    obj.sayhello();
+    obj.sayhello("chirag");
+
+    b obj1, obj2;
+    obj1.num1 = 3;
+    obj2.num1 = 6;
+
+    obj1 - obj2;
+
+    //male's local speak function overrides one from the human class (parent).
+    male *m = new male;
+    m->speak();
+    
+    return 0;
+}
+
+Console:
+hello
+hello chirag
+The Result if u are using the - operator is: 9
+I am a disco dancer!

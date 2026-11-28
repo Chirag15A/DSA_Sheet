@@ -1,0 +1,28 @@
+02_Encapsulation
+
+#include<iostream>
+using namespace std;
+
+class hero{
+
+  private:
+  int data;
+  int level;
+
+  public: 
+  int getdata(){
+    return data;
+  }
+
+  //fully encapsulated -- all members are private.
+  //class can be safe and marked as read-only.
+};
+
+
+int main(){
+  hero *h1 = new hero;
+  cout<<"age is: "<<h1->getdata();
+}
+
+Console:
+age is: 0

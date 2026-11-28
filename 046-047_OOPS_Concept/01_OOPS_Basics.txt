@@ -1,0 +1,143 @@
+01_OOPS_Basics
+
+#include <iostream>
+using namespace std;
+
+class hero{
+
+    private:
+    int health;
+    
+    public: 
+    char name[10];
+    int age;
+    static int time;
+
+    //constructor
+    hero(){
+        cout<<"Constructor called! "<<endl;
+    }
+
+    //parameterized constructor
+    hero(int health){
+        cout<<"Parameterised Constructor called! "<<endl;
+        this->health = health;
+    }
+    
+    int getHealth(){
+        return health;
+    }
+
+    void setHealth(int h){
+        health = h;
+    }
+
+    static int timeRemaining(){
+        return time;
+    }
+
+    ~hero(){
+        cout<<"Destructor called! "<<endl;
+    }
+};
+
+int hero::time = 60;
+
+class animal{
+    
+};
+
+int main() {
+
+    //Note: If u create any constructor manually, the default one gets destroyed automatically
+    
+    //creation of object
+    hero h1;
+    cout<<"Size of the h1 object in the hero class: "<<sizeof(h1)<<endl;
+    //will give extra due to padding
+
+    animal a1;
+    cout<<"Size of an empty class(animal): "<<sizeof(a1)<<endl;
+
+    //Accesing values
+    cout<<"Value of the age of h1 is: "<<h1.age<<endl;
+    //setting values
+    h1.age = 10;
+    cout<<"Value of the age of h1 is (after update): "<<h1.age<<endl;
+
+    //Accesing private values (getters)
+    cout<<"Value of the health of h1 is: "<<h1.getHealth()<<endl;
+    //setting values
+    h1.setHealth(100);
+    cout<<"Value of the health of h1 is (after update): "<<h1.getHealth()<<endl;
+
+    //dynamic allocation
+    cout<<endl<<endl;
+    cout<<"Dynamic object: "<<endl;
+    hero *h = new hero;
+    //Accesing values
+    cout<<"Value of the age of h is: "<<h->age<<endl;
+    //setting values
+    h->age = 10;
+    cout<<"Value of the age of h is (after update): "<<h->age<<endl;
+
+    //Accesing private values (getters)
+    cout<<"Value of the health of h is: "<<h->getHealth()<<endl;
+    //setting values
+    h->setHealth(100);
+    cout<<"Value of the health of h is (after update): "<<h->getHealth()<<endl;
+
+
+    //Parameterised constructor
+    cout<<endl<<endl;
+    cout<<"Parameterised constructor: "<<endl;
+    hero *h3 = new hero(88);
+    cout<<"Value of the health of h3 is: "<<h3->getHealth()<<endl;
+
+    //Copy constructor
+    cout<<endl<<endl;
+    cout<<"Copy constructor: "<<endl;
+    hero *h4(h3);
+    //constructor can be manually created as well using pass by reference
+    cout<<"Value of the health of h4 is: "<<h4->getHealth()<<endl;
+
+    //default copy constructor - shallow copy - shares same memory
+    //deep copy - create constructor manually with everything new.
+
+    //static var
+    cout<<"time is: (static variable) "<<hero::time<<endl;
+    //static func
+    cout<<"time remaining is: (static func) "<<hero::timeRemaining()<<endl;
+
+    
+    return 0;
+}
+
+Console:
+Constructor called! 
+Size of the h1 object in the hero class: 20
+Size of an empty class(animal): 1
+Value of the age of h1 is: 1600677166
+Value of the age of h1 is (after update): 10
+Value of the health of h1 is: 4607
+Value of the health of h1 is (after update): 100
+
+
+Dynamic object: 
+Constructor called! 
+Value of the age of h is: 0
+Value of the age of h is (after update): 10
+Value of the health of h is: 0
+Value of the health of h is (after update): 100
+
+
+Parameterised constructor: 
+Parameterised Constructor called! 
+Value of the health of h3 is: 88
+
+
+Copy constructor: 
+Value of the health of h4 is: 88
+time is: (static variable) 60
+time remaining is: (static func) 60
+Destructor called! 

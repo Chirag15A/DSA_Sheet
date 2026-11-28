@@ -1,0 +1,96 @@
+03_Inheritance
+
+#include<iostream>
+using namespace std;
+
+class human{
+  private:
+  int age;
+  int height;
+
+  public: 
+  int getage(){
+    return age;
+  }
+};
+
+class male: public human{
+  private:
+  bool beard;
+
+  public: 
+  bool getbeard(){
+    return beard;
+  }
+};
+
+//male and female both form human - hierarchical inheritance
+class female: public human{
+  private:
+  bool longhairs;
+
+  public: 
+  bool gethairs(){
+    return longhairs;
+  }
+};
+
+class student: public human{
+  private:
+  int class;
+
+  public: 
+  int getclass(){
+    return class;
+  }
+};
+
+class person: public male{
+  private:
+  int income;
+
+  public: 
+  int getincome(){
+    return income;
+  }
+};
+
+//Multiple inheritance
+class under18: public male, public student{
+  private:
+  int BMI;
+
+  public: 
+  int getBMI(){
+    return BMI;
+  }
+};
+
+//Note: when all kinds of inheritance are mixed, it is called hybrid.
+
+int main(){
+  human *h = new human;
+  cout<<"human's age: "<<h->getage()<<endl<<endl;
+
+  //male inherited from human - single inheritance
+  male *m = new male;
+  cout<<"male's age: "<<m->getage()<<endl;
+  cout<<"male's beard: "<<m->getbeard()<<endl<<endl;
+
+  //person inherited from male, male inherited from human - multi-level inheritance
+  person *p = new person;
+  cout<<"person's age: "<<p->getage()<<endl;
+  cout<<"person's beard: "<<p->getbeard()<<endl;
+  cout<<"person's beard: "<<p->getincome()<<endl;
+  
+}
+
+Console:
+human's age: 0
+
+male's age: 0
+male's beard: 0
+
+person's age: 0
+person's beard: 0
+person's beard: 0

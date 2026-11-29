@@ -1,0 +1,20 @@
+05_Reverse_stack
+
+void insertAtBottom(stack<int> &st, int value){
+   if(st.empty()){
+      st.push(value);
+      return ;
+   }
+   int element = st.top();
+   st.pop();
+   insertAtBottom(st, value);
+   st.push(element);
+}
+
+void reverseStack(stack<int> &stack) {
+    if(stack.empty()) return ;
+    int element = stack.top();
+    stack.pop();
+    reverseStack(stack);
+    insertAtBottom(stack, element);
+}

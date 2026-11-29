@@ -1,0 +1,44 @@
+01_Stack_using_array
+
+class Stack {
+    
+public:
+
+    int *arr;
+    int capacity;
+    int peak;
+    
+    Stack(int capacity) {
+        this->capacity = capacity;
+        arr = new int[capacity];
+        peak = -1;
+    }
+
+    void push(int num) {
+        if(peak == capacity - 1) return ;
+        arr[++peak] = num;
+    }
+
+    int pop() {
+        if(peak == -1) return -1;
+        int element = arr[peak--];
+        return element;
+    }
+    
+    int top() {
+        if(peak == -1) return -1;
+        int element = arr[peak];
+        return element;
+    }
+    
+    int isEmpty() {
+        if(peak == -1) return true;
+        return false;
+    }
+    
+    int isFull() {
+        if(peak == capacity - 1) return true;
+        return false;
+    }
+    
+};

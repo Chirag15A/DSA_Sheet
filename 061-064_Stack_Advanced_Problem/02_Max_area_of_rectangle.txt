@@ -1,0 +1,46 @@
+02_Max_area_of_rectangle
+
+ #include<bits/stdc++.h>
+vector<int> nextSmallerElement(vector<int> &arr, int n)
+{
+    stack<int> st;
+    st.push(-1);
+    vector<int> ans(n);
+    for(int i = n - 1; i >= 0; i--){
+        while(st.top() != -1 && arr[st.top()] >= arr[i]){
+            st.pop();
+        }
+        ans[i] = (st.top() == -1)? n: st.top();
+        st.push(i);
+    }
+    return ans;
+}
+
+vector<int> prevSmallerElement(vector<int> &arr, int n)
+{
+    stack<int> st;
+    st.push(-1);
+    vector<int> ans(n);
+    for(int i = 0; i < n; i++){
+        while(st.top() != -1 && arr[st.top()] >= arr[i]){
+            st.pop();
+        }
+        ans[i] = st.top();
+        st.push(i);
+    }
+    return ans;
+}
+
+int largestRectangle(vector < int > & heights) {
+  vector<int> next = nextSmallerElement(heights, heights.size());
+  vector<int> prev = prevSmallerElement(heights, heights.size());
+
+  int ans = 0;
+  for(int i = 0; i < heights.size(); i++){
+    int l = heights[i];
+    int b = next[i] - prev[i] - 1;
+    ans = max(ans, l*b);
+  }
+
+  return ans;   
+}

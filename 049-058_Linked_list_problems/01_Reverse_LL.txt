@@ -1,0 +1,41 @@
+01_Reverse_LL
+
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+        ListNode* prev = nullptr;
+        ListNode* curr = head;
+        ListNode* temp = nullptr;
+
+        while(curr){
+            temp = curr -> next;
+            curr -> next = prev;
+            prev = curr;
+            curr = temp;
+        }
+
+        return prev;
+    }
+};
+
+Recursive Approach:
+
+class Solution {
+public:
+    void reverse(ListNode* &head, ListNode* curr, ListNode* prev){
+        if(!curr){
+            head = prev;
+            return ;
+        }
+
+        ListNode* temp = curr -> next;
+        reverse(head, temp, curr);
+        curr -> next = prev;
+    }
+    ListNode* reverseList(ListNode* head) {
+        ListNode* curr = head;
+        ListNode* prev = NULL;
+        reverse(head, curr, prev);
+        return head;
+    }
+};

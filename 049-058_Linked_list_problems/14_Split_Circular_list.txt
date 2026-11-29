@@ -1,0 +1,33 @@
+14_Split_Circular_list
+
+#include <bits/stdc++.h> 
+/********************************
+    class Node
+    {
+    public:
+        int data;
+        Node *next;
+        Node(int data)
+        {
+            this->data = data;
+            this->next = NULL;
+        }
+    };
+
+********************************/
+
+void splitCircularList(Node *head)
+{
+    if(!head || !head -> next) return ;
+    Node* slow = head;
+    Node* fast = head -> next;
+
+    while(fast -> next != head){
+        slow = slow -> next;
+        fast = fast -> next -> next;
+    }
+
+    Node* head2 = slow -> next;
+    slow -> next = head;
+    fast -> next = head2;
+}

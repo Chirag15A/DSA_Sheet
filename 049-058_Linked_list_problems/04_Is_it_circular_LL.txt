@@ -1,0 +1,28 @@
+04_Is_it_circular_LL
+
+Approach 1:
+
+bool circularLL(Node* head)
+{
+	if(head == nullptr || head -> next == nullptr) return false;
+    Node* temp = head -> next;
+	while(temp){
+		if(temp == head) return true;
+		temp = temp -> next;
+	}
+	return false;
+}
+
+Approach 2: (1 is better)
+
+bool circularLL(Node* head)
+{
+	unordered_map<Node*, bool> visited;
+	Node* temp = head;
+	while(temp){
+		if(visited[temp] == true) return true;
+		visited[temp] = true;
+		temp = temp -> next;
+	}
+	return false;
+}

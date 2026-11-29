@@ -1,0 +1,199 @@
+01_Singly_LL
+
+#include <iostream>
+using namespace std;
+
+class node{
+    public:
+    int data;
+    node* next;
+
+    node(int data){
+        this -> data = data;
+        this -> next = nullptr;
+    }
+};
+
+void print(node* &head){
+    node* temp = head;
+    while(temp){
+        cout<<temp -> data<<" ";
+        temp = temp -> next;
+    }
+    cout<<endl<<endl;
+}
+
+int getlength(node* &head){
+    node* temp = head;
+    int length = 0;
+    while(temp){
+        length++;
+        temp = temp -> next;
+    }
+    return length;
+}
+
+void insertAtHead(node* &head, node* &tail, int value){
+    if(head == nullptr){
+        node* temp = new node(value);
+        head = temp;
+        tail = temp;
+        return ;
+    }
+    node* temp = new node(value);
+    temp -> next = head;
+    head = temp;
+}
+
+void insertAtTail(node* &head, node* &tail, int value){
+    if(head == nullptr){
+        node* temp = new node(value);
+        head = temp;
+        tail = temp;
+        return ;
+    }
+    node* temp = new node(value);
+    tail -> next = temp;
+    tail = temp;
+}
+
+void insertAtPosition(node* &head, node* &tail, int value, int pos){
+    if(pos == 1){
+        insertAtHead(head, tail, value);
+        return ;
+    }
+    node* temp = head;
+    int count = 1;
+    while(count < pos - 1){
+        temp = temp -> next;
+        count++;
+    }
+
+    if(temp -> next == nullptr){
+        insertAtTail(head, tail, value);
+        return ;
+    }
+
+    node* newnode = new node(value);
+    newnode -> next = temp -> next;
+    temp -> next = newnode;
+}
+
+void deleteByPosition(node* &head, node* &tail, int pos){
+    if(pos == 1){
+        node* temp = head;
+        head = head -> next;
+        temp -> next = nullptr;
+        delete temp;
+        return ;
+    }
+    node* prev = nullptr;
+    node* curr = head;
+    int count = 1;
+    while(count < pos){
+        prev = curr;
+        curr = curr -> next;
+        count++;
+    }
+
+    if(curr == tail) tail = prev;
+    prev -> next = curr -> next;
+    curr -> next = nullptr;
+    delete curr; 
+}
+
+void deleteByValue(node* &head, node* &tail, int value){
+    if(head -> data == value){
+        node* temp = head;
+        head = head -> next;
+        temp -> next = nullptr;
+        delete temp;
+        return ;
+    }
+    node* prev = nullptr;
+    node* curr = head;
+    while(curr -> data != value){
+        prev = curr;
+        curr = curr -> next;
+    }
+
+    if(curr == tail) tail = prev;
+    prev -> next = curr -> next;
+    curr -> next = nullptr;
+    delete curr; 
+}
+
+int main() {
+    node* node1 = new node(5);
+    node* head = node1;
+    node* tail = node1;
+
+    cout<<"Printing linked list: ";
+    print(head);
+    
+    cout<<"Printing linked list after inserting 7 at head: ";
+    insertAtHead(head, tail, 7);
+    print(head);
+
+    cout<<"Printing linked list after inserting 10 at tail: ";
+    insertAtTail(head, tail, 10);
+    print(head);
+
+    cout<<"Printing linked list after inserting 20 at 2nd position: ";
+    insertAtPosition(head, tail, 20, 2);
+    print(head);
+
+    cout<<"Printing linked list after inserting 3 at 5th position: ";
+    insertAtPosition(head, tail, 3, 5);
+    print(head);
+    
+    cout<<"Printing length of linked list: ";
+    int len = getlength(head);
+    cout<<len<<endl<<endl;
+
+    cout<<"Printing linked list after deleting element at 4th position: ";
+    deleteByPosition(head, tail, 4);
+    print(head);
+
+    cout<<"Printing linked list after deleting element at last position: ";
+    deleteByPosition(head, tail, 4);
+    print(head);
+
+    cout<<"Printing linked list after deleting element 20: ";
+    deleteByValue(head, tail, 20);
+    print(head);
+
+    cout<<"Printing linked list after deleting element 7: ";
+    deleteByValue(head, tail, 7);
+    print(head);
+
+    cout<<"Printing linked list after inserting 10 at tail: ";
+    insertAtTail(head, tail, 10);
+    print(head);
+
+    return 0;
+}
+
+Console:
+Printing linked list: 5 
+
+Printing linked list after inserting 7 at head: 7 5 
+
+Printing linked list after inserting 10 at tail: 7 5 10 
+
+Printing linked list after inserting 20 at 2nd position: 7 20 5 10 
+
+Printing linked list after inserting 3 at 5th position: 7 20 5 10 3 
+
+Printing length of linked list: 5
+
+Printing linked list after deleting element at 4th position: 7 20 5 3 
+
+Printing linked list after deleting element at last position: 7 20 5 
+
+Printing linked list after deleting element 20: 7 5 
+
+Printing linked list after deleting element 7: 5 
+
+Printing linked list after inserting 10 at tail: 5 10 
+

@@ -1,0 +1,116 @@
+19_Clone_a_List
+
+Approach 1:
+clone a list using next pointers
+Track random pointers using iteration and point them iteratively
+
+Approach 2:
+clone a list using next pointers
+Track random pointer using map
+Point them.
+
+#include<bits/stdc++.h>
+void insert(Node* &head, Node* &tail, int val){
+	Node* temp = new Node(val);
+	if(tail == nullptr){
+		tail = temp;
+		head = temp;
+		return ;
+	}
+	tail -> next = temp;
+	tail = temp;
+}
+Node *cloneLL(Node *head){
+	//Create a clone list
+	Node* head2 = nullptr;
+	Node* tail2 = nullptr;
+	Node* temp = head;
+	while(temp){
+		insert(head2, tail2, temp -> data);
+		temp = temp -> next;
+	}
+
+	//step 2: store mapping
+	unordered_map<Node*, Node*> mp;
+	temp = head;
+	Node* temp2 = head2;
+
+	while(temp){
+		mp[temp] = temp2;
+		temp = temp -> next;
+		temp2 = temp2 -> next;
+	}
+
+	temp = head;
+	temp2 = head2;
+	while(temp && temp2){
+		temp2 -> random = mp[temp -> random];
+		temp = temp -> next;
+		temp2 = temp2 -> next;
+	}
+
+	return head2;
+
+}
+
+Approach 3:
+Replacing links
+
+ #include<bits/stdc++.h>
+void insert(Node* &head, Node* &tail, int val){
+	Node* temp = new Node(val);
+	if(tail == nullptr){
+		tail = temp;
+		head = temp;
+		return ;
+	}
+	tail -> next = temp;
+	tail = temp;
+}
+Node *cloneLL(Node *head){
+	//Create a clone list
+	Node* head2 = nullptr;
+	Node* tail2 = nullptr;
+	Node* temp = head;
+	while(temp){
+		insert(head2, tail2, temp -> data);
+		temp = temp -> next;
+	}
+
+	//step 2: replacing link
+	Node* temp2 = head2;
+	temp = head;
+
+	while(temp && temp2){
+		Node* next1 = temp->next;
+		Node* next2 = temp2->next;
+
+		temp->next = temp2;
+		temp2->next = next1;
+
+		temp = next1;
+		temp2 = next2;
+	}
+
+	//step3 add random
+	temp = head;
+	while(temp){
+		if(temp -> next){
+			temp -> next -> random = temp -> random ? temp -> random -> next : temp -> random;
+		}
+		temp = temp -> next -> next;
+	}
+
+	//revert changes
+	temp = head;
+	temp2 = head2;
+	while(temp && temp2){
+		temp -> next = temp2 -> next;
+		temp = temp -> next;
+		if(temp) temp2 -> next = temp -> next;
+		temp2 = temp2 -> next;
+	}
+
+	return head2;
+
+}

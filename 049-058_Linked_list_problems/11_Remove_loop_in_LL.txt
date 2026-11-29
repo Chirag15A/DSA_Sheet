@@ -1,0 +1,34 @@
+11_Remove_loop_in_LL
+
+Node *detectCycle(Node *head) {
+    if(!head) return nullptr;
+    Node* slow = head;
+    Node* fast = head;
+
+    while(fast &&  fast -> next){
+        slow = slow -> next;
+        fast = fast -> next -> next;
+        if(slow == fast){
+            slow = head;
+            while(slow != fast){
+                slow = slow -> next;
+                fast = fast -> next;
+            }
+            return slow;
+        }
+    }
+    return nullptr;
+}
+
+Node *removeLoop(Node *head)
+{
+    Node* starting = detectCycle(head);
+    if(!starting) return head;
+    Node* temp = starting;
+    while(temp -> next != starting){
+        temp = temp -> next;
+    }
+    temp -> next = nullptr;
+    return head;
+    
+}

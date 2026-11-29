@@ -1,0 +1,19 @@
+13_Remove_duplicates_unsorted_list
+
+Node *removeDuplicates(Node *head)
+{
+    if(!head || !head -> next) return head;
+    unordered_map<int, bool> visited;
+    Node* curr = head;
+    visited[curr -> data] = true;
+    while(curr && curr -> next){
+        if(visited[curr -> next -> data] == true){
+            curr -> next = curr -> next -> next;
+        }
+        else{
+            visited[curr -> next -> data] = true;
+            curr = curr -> next;
+        }
+    }
+    return head;
+}

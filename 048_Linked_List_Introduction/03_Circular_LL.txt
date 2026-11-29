@@ -1,0 +1,128 @@
+03_Circular_LL
+
+#include <iostream>
+using namespace std;
+
+class node{
+    public:
+    int data;
+    node* next;
+
+    node(int data){
+        this -> data = data;
+        this -> next = nullptr;
+    }
+};
+
+void print(node* &tail){
+    node* temp = tail;
+    
+    do{
+        cout<<temp -> data<<" ";
+        temp = temp -> next;
+    }while(temp != tail);
+    cout<<endl<<endl;
+}
+
+void insert(node* &tail, int element, int value){
+    if(tail == nullptr){
+        node* temp = new node(value);
+        tail = temp;
+        tail -> next = temp;
+        return ;
+    }
+    node* curr = tail;
+    while(curr -> data != element){
+        curr = curr -> next;
+    }
+
+    node* temp = new node(value);
+    temp -> next = curr -> next;
+    curr -> next = temp;
+}
+
+void deleteByValue(node* &tail, int value){
+
+    if(tail == nullptr){
+        cout << "List is empty" << endl;
+        return;
+    }
+
+    node* curr = tail -> next;
+    node* prev = tail;
+
+    while(curr -> data != value){
+
+        prev = curr;
+        curr = curr -> next;
+
+        if(curr == tail -> next){
+            cout << "Value not found" << endl;
+            return;
+        }
+    }
+
+    // Only one node
+    if(curr == prev){
+        tail = nullptr;
+    }
+    else{
+        prev -> next = curr -> next;
+
+        // If deleting tail
+        if(curr == tail){
+            tail = prev;
+        }
+    }
+
+    curr -> next = nullptr;
+    delete curr;
+}
+
+
+int main() {
+    node* node1 = new node(5);
+    node* tail = node1;
+    tail -> next = tail;
+
+    cout<<"Printing linked list: ";
+    print(tail);
+    
+    cout<<"Printing linked list after inserting 7 after 5: ";
+    insert(tail, 5, 7);
+    print(tail);
+
+    cout<<"Printing linked list after inserting 10 after 5: ";
+    insert(tail, 5, 10);
+    print(tail);
+
+    cout<<"Printing linked list after inserting 12 after 5: ";
+    insert(tail, 5, 12);
+    print(tail);
+
+    cout<<"Printing linked list after inserting 15 after 5: ";
+    insert(tail, 5, 15);
+    print(tail);
+
+    cout<<"Printing linked list after deleting 15: ";
+    deleteByValue(tail, 15);
+    print(tail);
+
+
+    return 0;
+}
+
+cONSOLE:
+
+Printing linked list: 5 
+
+Printing linked list after inserting 7 after 5: 5 7 
+
+Printing linked list after inserting 10 after 5: 5 10 7 
+
+Printing linked list after inserting 12 after 5: 5 12 10 7 
+
+Printing linked list after inserting 15 after 5: 5 15 12 10 7 
+
+Printing linked list after deleting 15: 5 12 10 7 
+
